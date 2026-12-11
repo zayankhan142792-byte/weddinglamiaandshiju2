@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamia &amp; Shiju — Wedding Invitation | 17 December 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F3EB',
+            parchment: '#F7F3EB',
+            cream: '#FAF6F0',
+            champagne: '#EDE2D1',
+            sand: '#E2D2BA',
+            espresso: {
+              DEFAULT: '#2C1810',
+              dark: '#1D0F09',
+              light: '#4D3226',
+            },
+            gold: {
+              DEFAULT: '#B8935E',
+              light: '#D8BA8A',
+              dark: '#96723E',
+            },
+            ink: '#2C1810',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Core Luxury Editorial Tokens */
+    body {
+      background-color: #F7F3EB;
+      color: #2C1810;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Gatefold Envelope Doors & Subtle Vertical Center Gold Seam Line */
+    #envelope-overlay {
+      background-color: #F7F3EB;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    .gate-center-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(184, 147, 94, 0.72) 16%,
+        rgba(184, 147, 94, 0.72) 84%,
+        transparent
+      );
+      z-index: 8;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .gate-open .gate-center-seam {
+      opacity: 0;
+    }
+    .gate-panel {
+      background-color: #F7F3EB;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .gate-open .gate-left {
+      transform: translateX(-102%);
+    }
+    .gate-open .gate-right {
+      transform: translateX(102%);
+    }
+    .gate-open .gate-center-content {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    /* Editorial Luxury Card */
+    .editorial-card {
+      background-color: #FCF9F4;
+      border: 1px solid rgba(184, 147, 94, 0.35);
+      box-shadow: 0 14px 36px -16px rgba(44, 24, 16, 0.1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 46px -14px rgba(44, 24, 16, 0.15);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease-out, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Falling Golden Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    /* One-Click Photo Replacement Trigger */
+    .photo-frame-wrapper:hover .photo-upload-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 768px) {
+      .photo-upload-btn {
+        opacity: 0.94 !important;
+        transform: translateY(0) !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8935E;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-espresso selection:text-ivory overflow-hidden">
+
+  <!-- ==================== 1. GATEFOLD ENVELOPE OPENING SCREEN ==================== -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+    <!-- Left & Right Gatefold Panels (#F7F3EB) -->
+    <div class="gate-panel gate-left absolute inset-y-0 left-0 w-1/2 border-r border-gold/55 shadow-2xl"></div>
+    <div class="gate-panel gate-right absolute inset-y-0 right-0 w-1/2 border-l border-gold/55 shadow-2xl"></div>
+    <!-- Subtle Vertical Center Gold Seam Line -->
+    <div class="gate-center-seam"></div>
+
+    <!-- Center Monogram & Invitation Trigger -->
+    <div class="gate-center-content relative z-10 text-center px-6 max-w-md mx-auto">
+      <!-- Subtle Corner Hairlines -->
+      <span aria-hidden="true" class="hidden sm:block fixed top-7 left-7 w-5 h-5 border-t border-l border-gold/55 pointer-events-none"></span>
+      <span aria-hidden="true" class="hidden sm:block fixed top-7 right-7 w-5 h-5 border-t border-r border-gold/55 pointer-events-none"></span>
+      <span aria-hidden="true" class="hidden sm:block fixed bottom-7 left-7 w-5 h-5 border-b border-l border-gold/55 pointer-events-none"></span>
+      <span aria-hidden="true" class="hidden sm:block fixed bottom-7 right-7 w-5 h-5 border-b border-r border-gold/55 pointer-events-none"></span>
+
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-espresso-light font-medium mb-5">
+        YOU ARE INVITED
+      </p>
+
+      <!-- L & S Monogram -->
+      <div class="font-serif text-6xl sm:text-7xl tracking-wider text-ink font-normal flex items-center justify-center gap-4 sm:gap-5 select-none">
+        <span>L</span>
+        <span class="italic text-gold text-6xl sm:text-7xl font-normal">&amp;</span>
+        <span>S</span>
+      </div>
+
+      <!-- Couple Names -->
+      <p class="font-serif text-base sm:text-lg uppercase tracking-[0.32em] text-ink/85 mt-4 mb-9">
+        LAMIA &amp; SHIJU
+      </p>
+
+      <!-- Open Invitation Button -->
+      <button
+        type="button"
+        onclick="openInvitation()"
+        class="px-9 py-4 rounded-full bg-espresso hover:bg-espresso-dark text-ivory text-sm sm:text-base font-medium tracking-wide shadow-xl hover:shadow-2xl transition transform hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+      >
+        Open invitation
+      </button>
+
+      <p class="text-xs text-espresso-light/85 mt-5 tracking-wide">
+        Turn your sound on for the best experience
+      </p>
+    </div>
+  </div>
+
+  <!-- Subtle Falling Golden Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ==================== 2. STICKY HEADER & FLOATING CONTROLS ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-ink">
+        L <span class="italic text-gold">&amp;</span> S
+      </a>
+
+      <!-- Quick Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-espresso-light">
+        <a href="#story" class="hover:text-ink transition">Story</a>
+        <a href="#couple" class="hover:text-ink transition">Couple</a>
+        <a href="#moments" class="hover:text-ink transition">Moments</a>
+        <a href="#events" class="hover:text-ink transition">Events</a>
+        <a href="#venue" class="hover:text-ink transition">Venue</a>
+        <a href="#wishes" class="hover:text-ink transition">Wishes</a>
+      </nav>
+
+      <!-- Right RSVP & Slide-Out Drawer Trigger -->
+      <div class="flex items-center gap-3.5">
+        <a
+          href="#shimia"
+          class="px-5 py-1.5 rounded-full border border-gold text-xs uppercase tracking-[0.2em] font-medium text-ink hover:bg-espresso hover:text-ivory hover:border-espresso transition"
+        >
+          RSVP
+        </a>
+        <button
+          type="button"
+          onclick="toggleNavDrawer()"
+          aria-label="Open navigation menu"
+          class="p-2 text-ink hover:text-gold-dark transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Out Menu Drawer -->
+  <div id="nav-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleNavDrawer()" class="absolute inset-0 bg-espresso-dark/50"></div>
+    <nav class="relative ml-auto w-72 sm:w-80 h-full bg-ivory border-l border-gold/40 p-8 flex flex-col justify-between shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-gold/25">
+          <span class="font-serif text-2xl tracking-[0.2em] text-ink">L <span class="italic text-gold">&amp;</span> S</span>
+          <button type="button" onclick="toggleNavDrawer()" aria-label="Close navigation menu" class="p-2 text-ink/70 hover:text-ink cursor-pointer">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <ul class="mt-7 space-y-3.5 font-serif text-2xl text-ink">
+          <li><a href="#welcome" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Welcome</a></li>
+          <li><a href="#countdown" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Countdown</a></li>
+          <li><a href="#story" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Our Love Story</a></li>
+          <li><a href="#couple" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Meet the Couple</a></li>
+          <li><a href="#moments" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">She Said Yes! ❤️</a></li>
+          <li><a href="#events" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Events &amp; Dress Code</a></li>
+          <li><a href="#venue" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">The Venue</a></li>
+          <li><a href="#prayer" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">A Prayer</a></li>
+          <li><a href="#captured" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Captured by You</a></li>
+          <li><a href="#wishes" onclick="toggleNavDrawer()" class="block hover:text-gold-dark transition">Leave Your Wishes</a></li>
+          <li><a href="#shimia" onclick="toggleNavDrawer()" class="block text-gold-dark font-semibold hover:text-espresso transition">Confirm SHIMIA</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-6 mt-8 border-t border-gold/25 text-xs text-espresso-light">
+        <p class="uppercase tracking-[0.2em] font-semibold">SHIMIA Now ❤️</p>
+        <p class="mt-1">Thursday • 17 December 2026</p>
+        <p class="mt-0.5">Kumarbhog, Louhojong, Munshiganj</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Bottom-Left Scroll-to-Top Floating Button -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    onclick="scrollToTop()"
+    aria-label="Scroll to top"
+    class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-ivory/95 text-espresso border border-gold/60 shadow-lg hover:bg-champagne transition flex items-center justify-center opacity-0 pointer-events-none cursor-pointer"
+  >
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- Bottom-Right Music Play/Pause Floating Button -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    onclick="toggleAmbientMusic()"
+    aria-label="Mute or unmute wedding melody"
+    title="Play / Pause Wedding Melody"
+    class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-espresso text-ivory border-4 border-champagne/75 shadow-xl hover:bg-espresso-dark transition flex items-center justify-center cursor-pointer"
+  >
+    <i id="music-icon" class="fa-solid fa-play text-sm"></i>
+  </button>
+
+  <!-- ==================== 3. FULL-BLEED HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-[92vh] flex flex-col items-center justify-between text-center text-ivory overflow-hidden bg-espresso-dark">
+    <img
+      id="hero-bg-photo"
+      src="GEM_PHOTO_80DCEB86-B0CF-430E-9022-10A5D3B8A172_L0_001_391596D9-8D2B-4F9B-B01A-11D4F487E67F_3d442640-eb93-4854-b3fe-d34741e5fbd6.jpeg"
+      onerror="this.src='https://placehold.co/1200x1600/1D0F09/EDE2D1?text=Lamia+%26+Shiju'"
+      alt="Lamia and Shiju together"
+      style="object-fit: cover; object-position: center 22%;"
+      class="absolute inset-0 w-full h-full scale-105 opacity-60"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-espresso-dark/80 via-espresso-dark/55 to-espresso-dark/90"></div>
+
+    <div class="relative z-10 pt-12 sm:pt-16 px-4">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-champagne/90 font-medium">
+        BISMILLAHIR RAHMANIR RAHIM
+      </p>
+    </div>
+
+    <div class="relative z-10 px-4 my-auto py-8 max-w-2xl mx-auto">
+      <a
+        href="#shimia"
+        class="inline-block px-4 py-1 rounded-full bg-ivory/10 hover:bg-ivory/20 border border-gold/50 text-gold-light text-xs uppercase tracking-[0.24em] mb-5 transition"
+      >
+        SHIMIA Now ❤️
+      </a>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.06em] text-ivory leading-tight">
+        Lamia <span class="italic text-gold-light font-normal">&amp;</span> Shiju
+      </h1>
+
+      <div class="w-40 sm:w-56 h-[1px] bg-gold/70 mx-auto my-6"></div>
+
+      <p class="font-serif text-2xl sm:text-3xl text-ivory font-normal tracking-wide">
+        Thursday &bull; 17 December 2026
+      </p>
+      <p class="text-xs sm:text-sm text-champagne/90 tracking-widest uppercase mt-2">
+        Kumarbhog, Louhojong, Munshiganj
+      </p>
+    </div>
+
+    <div class="relative z-10 pb-8">
+      <a href="#welcome" class="inline-flex flex-col items-center gap-2.5 text-[10px] uppercase tracking-[0.35em] text-champagne/85 hover:text-ivory transition">
+        <span>Scroll</span>
+        <span class="w-[1px] h-8 bg-gold/80"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ARCH WELCOME & COUNTDOWN SECTION ==================== -->
+  <section id="welcome" class="py-20 sm:py-24 px-5 bg-ivory">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <!-- Arched Couple Photo Frame -->
+      <div class="relative w-68 sm:w-76 mx-auto mb-12 pt-4 px-3">
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 bottom-4 rounded-t-full rounded-b-3xl bg-champagne/75 border border-gold/30"></div>
+        <div class="photo-frame-wrapper relative w-60 sm:w-68 h-76 sm:h-88 mx-auto rounded-t-full rounded-b-2xl p-2 bg-ivory border border-gold/50 shadow-xl">
+          <div class="relative w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-champagne/40">
+            <img
+              id="welcome-arch-photo"
+              src="GEM_PHOTO_80DCEB86-B0CF-430E-9022-10A5D3B8A172_L0_001_391596D9-8D2B-4F9B-B01A-11D4F487E67F_3d442640-eb93-4854-b3fe-d34741e5fbd6.jpeg"
+              onerror="this.src='https://placehold.co/600x800/EDE2D1/2C1810?text=Lamia+%26+Shiju'"
+              alt="Lamia and Shiju arch frame"
+              style="object-fit: cover; object-position: center 22%;"
+              class="w-full h-full transition duration-700 hover:scale-105"
+            />
+            <label
+              for="upload-welcome"
+              class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 bg-espresso/90 hover:bg-espresso text-ivory text-[11px] font-medium px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5 whitespace-nowrap border border-gold/40"
+            >
+              <i class="fa-solid fa-camera text-gold-light"></i> Change Photo
+            </label>
+            <input id="upload-welcome" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'welcome-arch-photo')" />
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.34em] text-gold-dark font-semibold">
+        WELCOME
+      </p>
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal mt-2">
+        Assalamu Alaikum
+      </h2>
+
+      <div class="w-24 h-[1px] bg-gold/70 mx-auto my-5"></div>
+
+      <!-- Arabic Bismillah Calligraphy -->
+      <p dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl text-ink/90 my-5">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+
+      <!-- Warm Invitation Message -->
+      <div class="space-y-5 font-serif text-lg sm:text-xl text-ink/85 leading-relaxed max-w-xl mx-auto mt-6">
+        <p>
+          With the blessings of Allah and the love of our families, we joyfully invite you to celebrate the beginning of our forever.
+        </p>
+        <p>
+          As we embark on this beautiful journey of love, companionship, and togetherness, your presence, heartfelt prayers, and blessings would mean the world to us.
+        </p>
+        <p>
+          We look forward to sharing this cherished moment with you.
+        </p>
+      </div>
+
+      <!-- Photo & Hosting Helper Banner -->
+      <div class="mt-9 rounded-2xl bg-champagne/65 border border-gold/40 px-5 py-4 text-left text-xs sm:text-sm text-espresso-light">
+        <p class="font-semibold text-espresso flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-gold-dark"></i>
+          Photo &amp; Website Hosting Guide
+        </p>
+        <p class="mt-1 leading-relaxed">
+          Tap <strong class="text-espresso">Change Photo</strong> on any frame to preview pictures immediately on your device. For a permanent live link on <strong class="text-espresso">Netlify Drop</strong> or <strong class="text-espresso">Vercel</strong> that shows photos to every guest, upload your images to a free image host (like ImgBB or Postimages) and paste their direct image URLs into the <code class="px-1.5 py-0.5 rounded bg-ivory text-espresso">src</code> attributes of <code class="px-1.5 py-0.5 rounded bg-ivory text-espresso">index.html</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warm Champagne Countdown Cards -->
+  <section id="countdown" class="py-16 sm:py-20 px-5 bg-champagne/90 border-y border-gold/30">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <h2 class="font-serif text-3xl sm:text-4xl text-ink font-normal leading-snug">
+        Counting the moments<br />until our forever begins.
+      </h2>
+      <p class="text-xs sm:text-sm text-espresso-light mt-3 tracking-wide">
+        Thursday &bull; 17 December 2026 &bull; Kumarbhog, Louhojong, Munshiganj
+      </p>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mt-8 max-w-lg mx-auto">
+        <div class="bg-ivory rounded-2xl py-4 sm:py-5 px-2 shadow-sm border border-gold/25">
+          <div id="cd-days" class="font-serif text-3xl sm:text-4xl text-ink">00</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-espresso-light mt-1">Days</div>
+        </div>
+        <div class="bg-ivory rounded-2xl py-4 sm:py-5 px-2 shadow-sm border border-gold/25">
+          <div id="cd-hours" class="font-serif text-3xl sm:text-4xl text-ink">00</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-espresso-light mt-1">Hours</div>
+        </div>
+        <div class="bg-ivory rounded-2xl py-4 sm:py-5 px-2 shadow-sm border border-gold/25">
+          <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl text-ink">00</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-espresso-light mt-1">Minutes</div>
+        </div>
+        <div class="bg-ivory rounded-2xl py-4 sm:py-5 px-2 shadow-sm border border-gold/25">
+          <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl text-ink">00</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-espresso-light mt-1">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LOVE STORY SECTION ("OUR LOVE STORY" / "A TALE OF TWO SOULS") ==================== -->
+  <section id="story" class="py-20 sm:py-24 px-5 bg-ivory">
+    <div class="max-w-3xl mx-auto text-center reveal">
+      <p class="text-[11px] uppercase tracking-[0.32em] text-gold-dark font-semibold mb-2">
+        Our Love Story
+      </p>
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+        A Tale of Two Souls
+      </h2>
+      <p class="font-serif italic text-lg sm:text-xl text-espresso-light mt-1.5">
+        A journey written by the will of Allah.
+      </p>
+
+      <div class="w-24 h-[1px] bg-gold/70 mx-auto my-5"></div>
+
+      <div class="space-y-4 font-serif text-lg sm:text-xl text-ink/85 leading-relaxed max-w-xl mx-auto">
+        <p>
+          Perhaps the most beautiful stories are those written by Allah.
+        </p>
+        <p>
+          Through His perfect timing and endless mercy, two souls are brought together to begin a journey of love, faith, and togetherness. We dream of a lifetime filled with gentle kindness, shared prayers, endless understanding, and countless reasons to say Alhamdulillah.
+        </p>
+      </div>
+
+      <!-- Love Story Milestones -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12 text-center">
+        <!-- Milestone 1 -->
+        <div class="editorial-card rounded-3xl p-6 sm:p-7">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-champagne/80 text-espresso text-xs font-medium tracking-wider mb-3">
+            13 May 2014
+          </span>
+          <h3 class="font-serif text-2xl text-ink font-semibold">
+            First Meeting - Mawa
+          </h3>
+          <p class="text-sm text-espresso-light mt-2 leading-relaxed">
+            It all started with a smile in Mawa.
+          </p>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="editorial-card rounded-3xl p-6 sm:p-7">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-champagne/80 text-espresso text-xs font-medium tracking-wider mb-3">
+            2014 - 2026
+          </span>
+          <h3 class="font-serif text-2xl text-ink font-semibold">
+            12 Years of Love, Trust &amp; Dua
+          </h3>
+          <p class="text-sm text-espresso-light mt-2 leading-relaxed">
+            Through every up &amp; down, we chose each other.
+          </p>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="editorial-card rounded-3xl p-6 sm:p-7 border-gold">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-espresso text-ivory text-xs font-medium tracking-wider mb-3">
+            17 Dec 2026
+          </span>
+          <h3 class="font-serif text-2xl text-ink font-semibold">
+            Forever Begins
+          </h3>
+          <p class="text-sm text-espresso-light mt-2 leading-relaxed">
+            From Mawa to Forever, Alhamdulillah.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. MEET THE COUPLE SECTION ==================== -->
+  <section id="couple" class="py-20 sm:py-24 px-5 bg-champagne/45 border-y border-gold/25">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+          Meet the Couple
+        </h2>
+        <div class="w-24 h-[1px] bg-gold/70 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- THE BRIDE — ALFATUN ISLAM LAMIA -->
+        <div class="reveal editorial-card rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center">
+          <div class="photo-frame-wrapper relative w-44 h-44 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-b from-gold to-champagne shadow-md mb-6">
+            <div class="relative w-full h-full rounded-full overflow-hidden bg-ivory">
+              <img
+                id="bride-photo"
+                src="GEM_PHOTO_EBA76D92-5169-4EDB-B706-1DBF0BF52C61_L0_001_F12D2EF5-1F52-4311-A45E-B727B57DC185_a9b43b70-d7ad-43a1-b5c5-ec0057b52d0a.jpeg"
+                onerror="this.src='https://placehold.co/500x500/EDE2D1/2C1810?text=Lamia'"
+                alt="Alfatun Islam Lamia"
+                style="object-fit: cover; object-position: center 20%;"
+                class="w-full h-full"
+              />
+              <label
+                for="upload-bride"
+                class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-2 left-1/2 -translate-x-1/2 bg-espresso/90 hover:bg-espresso text-ivory text-[10px] font-medium px-2.5 py-1 rounded-full shadow flex items-center gap-1 whitespace-nowrap border border-gold/40"
+              >
+                <i class="fa-solid fa-camera text-gold-light"></i> Change
+              </label>
+              <input id="upload-bride" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'bride-photo')" />
+            </div>
+          </div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-dark font-semibold">
+            THE BRIDE - LAMIA
+          </p>
+          <h3 class="font-serif text-3xl text-ink mt-1">
+            Alfatun Islam Lamia
+          </h3>
+
+          <p class="text-sm text-espresso-light mt-3 leading-relaxed">
+            Daughter of <span class="font-semibold text-ink">Late Haji Mizanur Rahman</span> &amp; <span class="font-semibold text-ink">Rabeya Rahman</span>
+          </p>
+
+          <div class="w-14 h-[1px] bg-gold/50 my-5"></div>
+
+          <div class="space-y-2 text-sm text-ink/85 leading-relaxed text-left w-full bg-ivory/90 rounded-2xl p-4 border border-gold/25">
+            <p><span class="font-semibold text-espresso">Education:</span> Honours Complete - Dhaka Mohanagor Mohila College</p>
+            <p><span class="font-semibold text-espresso">Current:</span> Now Learning Japanese</p>
+            <p><span class="font-semibold text-espresso">Loves:</span> Coffee, Red Roses &amp; Confidence</p>
+          </div>
+        </div>
+
+        <!-- THE GROOM — FOYSAL DEWAN SHIJU -->
+        <div class="reveal editorial-card rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center">
+          <div class="photo-frame-wrapper relative w-44 h-44 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-b from-gold to-champagne shadow-md mb-6">
+            <div class="relative w-full h-full rounded-full overflow-hidden bg-ivory">
+              <img
+                id="groom-photo"
+                src="GEM_PHOTO_2686D0B0-4707-4541-86C0-6454BC01F7FF_L0_001_F21159D1-B347-44E5-ADB9-DE80E412B1FC_IMG_5876.jpeg"
+                onerror="this.src='https://placehold.co/500x500/EDE2D1/2C1810?text=Shiju'"
+                alt="Foysal Dewan Shiju"
+                style="object-fit: cover; object-position: center 20%;"
+                class="w-full h-full"
+              />
+              <label
+                for="upload-groom"
+                class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-2 left-1/2 -translate-x-1/2 bg-espresso/90 hover:bg-espresso text-ivory text-[10px] font-medium px-2.5 py-1 rounded-full shadow flex items-center gap-1 whitespace-nowrap border border-gold/40"
+              >
+                <i class="fa-solid fa-camera text-gold-light"></i> Change
+              </label>
+              <input id="upload-groom" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'groom-photo')" />
+            </div>
+          </div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-dark font-semibold">
+            THE GROOM - SHIJU
+          </p>
+          <h3 class="font-serif text-3xl text-ink mt-1">
+            Foysal Dewan Shiju
+          </h3>
+
+          <p class="text-sm text-espresso-light mt-3 leading-relaxed">
+            Son of <span class="font-semibold text-ink">Late Sajahan Dewan</span> &amp; <span class="font-semibold text-ink">Rabeya Akter China</span>
+          </p>
+
+          <div class="w-14 h-[1px] bg-gold/50 my-5"></div>
+
+          <div class="space-y-2 text-sm text-ink/85 leading-relaxed text-left w-full bg-ivory/90 rounded-2xl p-4 border border-gold/25">
+            <p><span class="font-semibold text-espresso">Education:</span> Honours Complete - Samaspur Business Management Institute College</p>
+            <p><span class="font-semibold text-espresso">Role:</span> Founder - Mawa Japanese Language Center</p>
+            <p><span class="font-semibold text-espresso">Current:</span> Now Learning Japanese</p>
+            <p><span class="font-semibold text-espresso">Loves:</span> Football, Argentina &amp; Lamia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. "SHE SAID YES! ❤️" & MOMENTS GALLERY ==================== -->
+  <section id="moments" class="py-20 sm:py-24 px-5 bg-ivory">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-semibold">
+          Moments Before Forever
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal mt-1">
+          She Said Yes! ❤️
+        </h2>
+        <p class="font-serif italic text-lg sm:text-xl text-espresso-light mt-1.5">
+          Our most beautiful moment - The Proposal
+        </p>
+        <div class="w-24 h-[1px] bg-gold/70 mx-auto mt-4"></div>
+      </div>
+
+      <!-- Proposal Photo Framed Cleanly Without Screenshot Bars -->
+      <div class="reveal editorial-card rounded-3xl p-4 sm:p-5 mb-5">
+        <div class="photo-frame-wrapper relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden bg-champagne/40">
+          <img
+            id="proposal-photo"
+            src="GEM_PHOTO_1B2B3D09-2042-4912-8BEB-3A56EFB6BE14_L0_001_95AA4329-7DE2-457B-980A-C4093DA04D94_IMG_5877.png"
+            onerror="this.src='https://placehold.co/900x600/EDE2D1/2C1810?text=She+Said+Yes!'"
+            alt="She Said Yes! Red Roses Proposal"
+            style="object-fit: cover; object-position: center 48%; transform: scale(1.42);"
+            onclick="openLightbox(this.src, 'She Said Yes! ❤️ — Our most beautiful moment - The Proposal')"
+            class="w-full h-full cursor-pointer transition duration-700 hover:scale-[1.46]"
+          />
+          <label
+            for="upload-proposal"
+            class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-3 right-3 bg-espresso/90 hover:bg-espresso text-ivory text-xs font-medium px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5 border border-gold/40"
+          >
+            <i class="fa-solid fa-camera text-gold-light"></i> Change Photo
+          </label>
+          <input id="upload-proposal" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'proposal-photo')" />
+        </div>
+        <div class="pt-4 pb-1 px-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-center sm:text-left">
+          <p class="font-serif italic text-xl text-ink">
+            She Said Yes! ❤️ — Our most beautiful moment - The Proposal
+          </p>
+          <span class="text-xs uppercase tracking-[0.2em] text-gold-dark font-medium">
+            Tap to view full size
+          </span>
+        </div>
+      </div>
+
+      <!-- Bento Moments Gallery Grid -->
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="editorial-card rounded-3xl p-3.5">
+          <div class="photo-frame-wrapper relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-champagne/40">
+            <img
+              id="bento-photo-1"
+              src="GEM_PHOTO_80DCEB86-B0CF-430E-9022-10A5D3B8A172_L0_001_391596D9-8D2B-4F9B-B01A-11D4F487E67F_3d442640-eb93-4854-b3fe-d34741e5fbd6.jpeg"
+              onerror="this.src='https://placehold.co/600x600/EDE2D1/2C1810?text=Lamia+%26+Shiju'"
+              alt="Lamia and Shiju together"
+              style="object-fit: cover; object-position: center 22%;"
+              onclick="openLightbox(this.src, 'Lamia & Shiju — First Meeting in Mawa & 12 Years Together')"
+              class="w-full h-full cursor-pointer transition duration-500 hover:scale-105"
+            />
+            <label
+              for="upload-bento-1"
+              class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-2.5 right-2.5 bg-espresso/90 hover:bg-espresso text-ivory text-[11px] font-medium px-3 py-1 rounded-full shadow flex items-center gap-1 border border-gold/40"
+            >
+              <i class="fa-solid fa-camera text-gold-light"></i> Change
+            </label>
+            <input id="upload-bento-1" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'bento-photo-1')" />
+          </div>
+          <p class="font-serif italic text-base text-espresso-light text-center mt-2.5">
+            Lamia &amp; Shiju — Together
+          </p>
+        </div>
+
+        <div class="editorial-card rounded-3xl p-3.5">
+          <div class="photo-frame-wrapper relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-champagne/40">
+            <img
+              id="bento-photo-2"
+              src="GEM_PHOTO_1B2B3D09-2042-4912-8BEB-3A56EFB6BE14_L0_001_95AA4329-7DE2-457B-980A-C4093DA04D94_IMG_5877.png"
+              onerror="this.src='https://placehold.co/600x600/EDE2D1/2C1810?text=She+Said+Yes!'"
+              alt="She Said Yes! Red Roses"
+              style="object-fit: cover; object-position: center 48%; transform: scale(1.42);"
+              onclick="openLightbox(this.src, 'She Said Yes! ❤️ — Our most beautiful moment - The Proposal')"
+              class="w-full h-full cursor-pointer transition duration-500 hover:scale-[1.46]"
+            />
+            <label
+              for="upload-bento-2"
+              class="photo-upload-btn opacity-0 translate-y-2 transition-all duration-300 cursor-pointer absolute bottom-2.5 right-2.5 bg-espresso/90 hover:bg-espresso text-ivory text-[11px] font-medium px-3 py-1 rounded-full shadow flex items-center gap-1 border border-gold/40"
+            >
+              <i class="fa-solid fa-camera text-gold-light"></i> Change
+            </label>
+            <input id="upload-bento-2" type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'bento-photo-2')" />
+          </div>
+          <p class="font-serif italic text-base text-espresso-light text-center mt-2.5">
+            She Said Yes! ❤️ — Red Roses
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. WEDDING CELEBRATIONS & DRESS CODE ==================== -->
+  <section id="events" class="py-20 sm:py-24 px-5 bg-champagne/45 border-y border-gold/25">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+          Wedding Celebrations
+        </h2>
+        <div class="w-24 h-[1px] bg-gold/70 mx-auto mt-4"></div>
+      </div>
+
+      <div class="space-y-6 max-w-xl mx-auto">
+        <!-- 01 -->
+        <div class="reveal editorial-card rounded-3xl px-7 py-10 sm:px-10 sm:py-12 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-gold tracking-widest mb-2">01</div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-ink font-normal">
+            Kacha Holud &amp; Mehendi
+          </h3>
+          <div class="w-14 h-[1px] bg-gold/65 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-ink/90 font-medium">
+            15 December
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-espresso-light mt-3">
+            Fun, Dance &amp; Mehendi Night
+          </p>
+        </div>
+
+        <!-- 02 -->
+        <div class="reveal editorial-card rounded-3xl px-7 py-10 sm:px-10 sm:py-12 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-gold tracking-widest mb-2">02</div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-ink font-normal">
+            Holud
+          </h3>
+          <div class="w-14 h-[1px] bg-gold/65 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-ink/90 font-medium">
+            16 December Night
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-espresso-light mt-3">
+            Yellow Night with Family
+          </p>
+        </div>
+
+        <!-- 03 -->
+        <div class="reveal editorial-card rounded-3xl px-7 py-10 sm:px-10 sm:py-12 text-center border-gold">
+          <div class="font-serif text-2xl sm:text-3xl text-gold-dark tracking-widest mb-2">03</div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-ink font-normal">
+            Nikah Ceremony
+          </h3>
+          <div class="w-14 h-[1px] bg-gold/75 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-ink/90 font-medium">
+            17 December
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-espresso-light mt-3">
+            The Big Day - We Become One
+          </p>
+        </div>
+      </div>
+
+      <!-- Dress Code Card -->
+      <div class="reveal mt-10 max-w-2xl mx-auto editorial-card rounded-3xl p-8 sm:p-10 text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-semibold">
+          Attire Guide
+        </p>
+        <h3 class="font-serif text-3xl sm:text-4xl text-ink font-normal mt-1">
+          Dress Code
+        </h3>
+        <div class="w-16 h-[1px] bg-gold/60 mx-auto my-4"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+          <div class="rounded-2xl bg-ivory border border-gold/35 p-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold">Holud</p>
+            <p class="font-serif text-2xl text-ink mt-1">Yellow / Orange/White</p>
+            <div class="flex justify-center gap-2.5 mt-3">
+              <span class="w-5 h-5 rounded-full bg-yellow-400 border border-ink/20" title="Yellow"></span>
+              <span class="w-5 h-5 rounded-full bg-orange-500 border border-ink/20" title="Orange"></span>
+              <span class="w-5 h-5 rounded-full bg-white border border-ink/20" title="White"></span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-ivory border border-gold/35 p-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold">Nikah</p>
+            <p class="font-serif text-2xl text-ink mt-1">Traditional &amp; Elegant</p>
+            <div class="flex justify-center gap-2.5 mt-3">
+              <span class="w-5 h-5 rounded-full bg-espresso border border-ink/20" title="Deep Espresso"></span>
+              <span class="w-5 h-5 rounded-full bg-gold border border-ink/20" title="Gold"></span>
+              <span class="w-5 h-5 rounded-full bg-ivory border border-ink/20" title="Ivory"></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-serif italic text-xl text-espresso">
+          Please come in your best Desi look!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. THE VENUE & GOOGLE MAPS ==================== -->
+  <section id="venue" class="py-20 sm:py-24 px-5 bg-ivory">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+        The Venue
+      </h2>
+      <div class="w-24 h-[1px] bg-gold/70 mx-auto my-5"></div>
+
+      <h3 class="font-serif text-3xl sm:text-4xl text-ink font-normal mt-4">
+        Bride's Paternal Residence
+      </h3>
+      <p class="text-sm sm:text-base text-espresso-light mt-2">
+        Kumarbhog, Louhojong, Munshiganj
+      </p>
+      <p class="text-sm sm:text-base text-ink/90 font-medium mt-1">
+        Location : Kumarvhog 4No ward,
+      </p>
+      <p class="font-serif italic text-lg sm:text-xl text-espresso-light mt-2">
+        Come with love, leave with dua.
+      </p>
+
+      <!-- Interactive Google Maps Embed -->
+      <div class="mt-7 rounded-3xl overflow-hidden border border-gold/40 shadow-md h-56 sm:h-64 bg-champagne/40">
+        <iframe
+          title="Kumarbhog, Louhojong, Munshiganj Google Map"
+          src="https://maps.google.com/maps?q=Kumarbhog,%20Lohajang,%20Munshiganj&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="mt-7">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Kumarbhog+Louhojong+Munshiganj"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-9 py-4 rounded-full bg-espresso hover:bg-espresso-dark text-ivory text-sm sm:text-base font-medium tracking-wide shadow-lg transition"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. A PRAYER FOR OUR BEGINNING (SURAH AR-RUM 30:21) ==================== -->
+  <section id="prayer" class="py-20 sm:py-24 px-5 bg-champagne/90 border-y border-gold/30">
+    <div class="max-w-xl mx-auto text-center reveal">
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight">
+        A Prayer for Our<br />Beginning
+      </h2>
+      <div class="w-24 h-[1px] bg-gold/75 mx-auto my-6"></div>
+
+      <div class="editorial-card rounded-3xl px-7 py-10 sm:px-10 sm:py-12">
+        <p dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl text-ink leading-[2.15]">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+        </p>
+
+        <p class="font-serif italic text-lg sm:text-xl text-ink/85 leading-relaxed mt-7">
+          “And among His signs is that He created for you spouses from among yourselves so that you may find tranquillity in them, and He placed between you affection and mercy.”
+        </p>
+
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold-dark font-semibold mt-6">
+          SURAH AR-RUM &bull; 30:21
+        </p>
+
+        <div class="w-16 h-[1px] bg-gold/70 mx-auto my-6"></div>
+
+        <p class="font-serif text-lg sm:text-xl text-ink/85 leading-relaxed">
+          May Allah bless our union with love, mercy, patience and barakah, and make our home a place of peace and faith. Ameen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. CAPTURED BY YOU (GUEST PHOTO UPLOAD PREVIEW) ==================== -->
+  <section id="captured" class="py-20 sm:py-24 px-5 bg-ivory">
+    <div class="max-w-xl mx-auto text-center reveal">
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+        Captured by You
+      </h2>
+      <p class="font-serif italic text-lg sm:text-xl text-espresso-light mt-2">
+        Shared by our guests, shown after we approve them.
+      </p>
+      <div class="w-20 h-[1px] bg-gold/70 mx-auto my-6"></div>
+
+      <div class="editorial-card rounded-3xl p-7 sm:p-9 text-center">
+        <p class="font-serif text-xl sm:text-2xl text-ink leading-snug mb-6">
+          Took a photo at the celebration? Share<br />it with us.
+        </p>
+
+        <input
+          id="captured-guest-name"
+          type="text"
+          placeholder="Your name (optional)"
+          class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-gold/40 focus:outline-none focus:border-espresso text-sm text-center text-ink placeholder:text-espresso-light/70 mb-4"
+        />
+
+        <label
+          for="captured-photo-input"
+          class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-espresso hover:bg-espresso-dark text-ivory text-sm font-medium tracking-wide shadow-md transition cursor-pointer"
+        >
+          Add a photo
+        </label>
+        <input
+          id="captured-photo-input"
+          type="file"
+          accept="image/*"
+          class="hidden"
+          onchange="handleGuestPhotoShare(event)"
+        />
+
+        <p id="captured-status-msg" class="text-xs text-espresso-light mt-4 hidden"></p>
+
+        <div id="captured-gallery-grid" class="grid grid-cols-2 gap-3.5 mt-6 text-left hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. LEAVE YOUR WISHES (INTERACTIVE WISHES WALL WITH 500-CHAR COUNTER) ==================== -->
+  <section id="wishes" class="py-20 sm:py-24 px-5 bg-champagne/45 border-t border-gold/25">
+    <div class="max-w-xl mx-auto text-center reveal">
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
+        Leave Your Wishes
+      </h2>
+      <p class="font-serif italic text-lg sm:text-xl text-espresso-light mt-2">
+        Leave a few kind words for us. We read every one.
+      </p>
+      <div class="w-20 h-[1px] bg-gold/70 mx-auto my-6"></div>
+
+      <form id="wishes-form" onsubmit="handleWishSubmit(event)" class="editorial-card rounded-3xl p-7 sm:p-9 text-left space-y-5">
+        <div>
+          <label for="wish-sender-name" class="block text-sm text-ink font-medium mb-2">
+            Your name
+          </label>
+          <input
+            id="wish-sender-name"
+            type="text"
+            required
+            placeholder="Your name"
+            class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 focus:outline-none focus:border-espresso text-sm text-ink"
+          />
+        </div>
+
+        <div>
+          <label for="wish-message-box" class="block text-sm text-ink font-medium mb-2">
+            Your wish for the couple
+          </label>
+          <textarea
+            id="wish-message-box"
+            rows="4"
+            maxlength="500"
+            required
+            oninput="updateWishCharCount()"
+            placeholder="Write your dua or blessing for Lamia & Shiju..."
+            class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 focus:outline-none focus:border-espresso text-sm text-ink"
+          ></textarea>
+          <div id="wish-char-count" class="text-right text-xs text-espresso-light mt-1.5">
+            0/500
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-full bg-espresso hover:bg-espresso-dark text-ivory text-sm sm:text-base font-medium tracking-wide shadow-md transition cursor-pointer"
+        >
+          Send my wish
+        </button>
+      </form>
+
+      <div id="wishes-list-container" class="mt-8 space-y-3.5 text-left">
+        <p id="wishes-empty-state" class="font-serif italic text-lg text-espresso-light text-center">
+          Be the first to leave a wish.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 13. DARK ESPRESSO SHIMIA / WHATSAPP RSVP & REGARDS ==================== -->
+  <section id="shimia" class="py-20 sm:py-24 px-5 bg-espresso text-ivory text-center">
+    <div class="max-w-xl mx-auto reveal">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-gold-light font-semibold mb-2">
+        SHIMIA Now ❤️
+      </p>
+      <h2 class="font-serif text-4xl sm:text-5xl text-ivory font-normal">
+        Will you join us?
+      </h2>
+      <div class="w-20 h-[1px] bg-gold/65 mx-auto my-6"></div>
+
+      <p class="text-sm sm:text-base text-ivory/90 leading-relaxed max-w-md mx-auto">
+        Your presence would make our day even more special. Please let us know if you can join us by confirming <strong class="text-champagne">SHIMIA</strong> or sending a quick message on WhatsApp. We can't wait to celebrate with you!
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="https://wa.me/?text=Assalamu%20Alaikum%20Lamia%20%26%20Shiju!%20Confirming%20SHIMIA%20for%20your%20wedding%20on%20Thursday%2C%2017%20December%202026%20at%20Kumarbhog%2C%20Louhojong%2C%20Munshiganj."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-4 rounded-full bg-champagne hover:bg-sand text-espresso text-sm sm:text-base font-medium tracking-wide shadow-lg transition"
+        >
+          Reply on WhatsApp
+        </a>
+        <button
+          type="button"
+          onclick="toggleShimiaFormPanel()"
+          class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold/70 hover:bg-ivory/10 text-ivory text-sm sm:text-base font-medium tracking-wide transition cursor-pointer"
+        >
+          Confirm SHIMIA
+        </button>
+      </div>
+
+      <!-- Interactive SHIMIA Confirmation Form -->
+      <div id="shimia-form-panel" class="hidden mt-7 text-left bg-espresso-dark border border-gold/40 rounded-3xl p-6 sm:p-7">
+        <form id="shimia-form" onsubmit="handleShimiaSubmit(event)" class="space-y-4">
+          <div>
+            <label for="shimia-guest-name" class="block text-xs uppercase tracking-wider text-champagne mb-1.5">
+              Your Full Name *
+            </label>
+            <input
+              id="shimia-guest-name"
+              type="text"
+              required
+              placeholder="Enter your name"
+              class="w-full px-4 py-3 rounded-xl bg-ivory text-ink border border-gold/45 focus:outline-none text-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="shimia-guest-phone" class="block text-xs uppercase tracking-wider text-champagne mb-1.5">
+                Phone Number
+              </label>
+              <input
+                id="shimia-guest-phone"
+                type="tel"
+                placeholder="01XXXXXXXXX"
+                class="w-full px-4 py-3 rounded-xl bg-ivory text-ink border border-gold/45 focus:outline-none text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="shimia-guest-count" class="block text-xs uppercase tracking-wider text-champagne mb-1.5">
+                Number of Guests
+              </label>
+              <select
+                id="shimia-guest-count"
+                class="w-full px-4 py-3 rounded-xl bg-ivory text-ink border border-gold/45 focus:outline-none text-sm"
+              >
+                <option value="1 Guest">1 Guest</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="5+ Family Members">5+ Family Members</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-ink font-medium">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-ivory cursor-pointer">
+              <input type="checkbox" name="shimia_events" value="Kacha Holud & Mehendi" checked class="accent-espresso w-4 h-4" />
+              <span>15 Dec &bull; Mehendi</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-ivory cursor-pointer">
+              <input type="checkbox" name="shimia_events" value="Holud" checked class="accent-espresso w-4 h-4" />
+              <span>16 Dec &bull; Holud</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-ivory cursor-pointer">
+              <input type="checkbox" name="shimia_events" value="Nikah Ceremony" checked class="accent-espresso w-4 h-4" />
+              <span>17 Dec &bull; Nikah</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-champagne hover:bg-sand text-espresso font-semibold text-sm tracking-wide transition cursor-pointer"
+          >
+            Confirm SHIMIA
+          </button>
+        </form>
+
+        <div id="shimia-confirmation" class="hidden text-center py-3">
+          <p class="font-serif text-2xl text-champagne">JazakAllah Khair!</p>
+          <p id="shimia-confirmation-text" class="text-sm text-ivory/90 mt-2 leading-relaxed"></p>
+          <button
+            type="button"
+            onclick="resetShimiaForm()"
+            class="mt-3 text-xs uppercase tracking-widest text-gold-light underline cursor-pointer"
+          >
+            Update Response
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing & Regards Footer -->
+  <footer class="pt-16 pb-20 px-5 bg-espresso-dark border-t border-gold/20 text-ivory text-center">
+    <div class="max-w-xl mx-auto reveal">
+      <p class="font-serif italic text-3xl sm:text-4xl text-ivory/95">
+        Until Forever Begins...
+      </p>
+      <p class="text-sm sm:text-base text-ivory/80 leading-relaxed mt-4">
+        With love in our hearts and gratitude in our duas, we await you.
+      </p>
+
+      <div class="w-20 h-[1px] bg-gold/55 mx-auto my-8"></div>
+
+      <h3 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] uppercase text-ivory font-normal">
+        LAMIA <span class="italic text-gold-light">&amp;</span> SHIJU
+      </h3>
+      <p class="text-xs sm:text-sm tracking-[0.35em] text-ivory/85 mt-3">
+        17 &bull; 12 &bull; 2026
+      </p>
+
+      <div class="mt-10 pt-8 border-t border-gold/20 space-y-5">
+        <p class="font-serif italic text-xl sm:text-2xl text-gold-light">
+          With Love, Lamia &amp; Shiju
+        </p>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.3em] text-gold-light font-semibold mb-2">
+            With Best Regards
+          </p>
+          <p class="font-serif text-base sm:text-lg text-ivory/85 leading-relaxed">
+            Nurul Islam, Tanshir Ahmed Doha, Raihan Uddin Toha<br />
+            Abdullah, Tabah, Noor, Toor, Zayma
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Moments Gallery -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-espresso-dark/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full text-center">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="absolute -top-11 right-0 text-ivory hover:text-gold-light text-sm uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+      >
+        <span>Close</span> <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Moment preview" class="max-h-[78vh] w-auto mx-auto rounded-2xl border border-gold/50 shadow-2xl" />
+      <p id="lightbox-caption" class="font-serif italic text-lg text-champagne mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    // 1. Gatefold Envelope Opening & Gentle Melody Start
+    function openInvitation() {
+      const overlay = document.getElementById('envelope-overlay');
+      overlay.classList.add('gate-open');
+      document.body.classList.remove('overflow-hidden');
+
+      if (!isPlaying) {
+        toggleAmbientMusic();
+      }
+
+      setTimeout(() => {
+        overlay.style.opacity = '0';
+        overlay.style.visibility = 'hidden';
+      }, 950);
+    }
+
+    // 2. Slide-Out Menu Drawer
+    function toggleNavDrawer() {
+      document.getElementById('nav-drawer').classList.toggle('hidden');
+    }
+
+    // 3. Bottom-Left Scroll-to-Top Floating Button
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 4. Countdown Timer to Thursday, 17 December 2026
+    const weddingTarget = new Date('December 17, 2026 12:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingTarget - now;
+
+      if (diff <= 0) {
+        ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach((id) => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 5. One-Click Photo Replacement with Local Persistence
+    function previewUploadedImage(event, targetImgId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById(targetImgId);
+        if (img) {
+          img.src = e.target.result;
+          if (targetImgId === 'proposal-photo' || targetImgId === 'bento-photo-2') {
+            img.style.transform = 'scale(1)';
+          }
+          try {
+            localStorage.setItem('lamia_shiju_photo_' + targetImgId, e.target.result);
+          } catch (err) {}
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ['welcome-arch-photo', 'bride-photo', 'groom-photo', 'proposal-photo', 'bento-photo-1', 'bento-photo-2'].forEach((id) => {
+        try {
+          const saved = localStorage.getItem('lamia_shiju_photo_' + id);
+          if (saved) {
+            const el = document.getElementById(id);
+            if (el) {
+              el.src = saved;
+              if (id === 'proposal-photo' || id === 'bento-photo-2') {
+                el.style.transform = 'scale(1)';
+              }
+            }
+          }
+        } catch (err) {}
+      });
+    });
+
+    // 6. Clickable Lightbox Preview
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // 7. SHIMIA RSVP Controls
+    function toggleShimiaFormPanel() {
+      document.getElementById('shimia-form-panel').classList.toggle('hidden');
+    }
+
+    function handleShimiaSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('shimia-guest-name').value.trim();
+      const guests = document.getElementById('shimia-guest-count').value;
+      const events = Array.from(document.querySelectorAll('input[name="shimia_events"]:checked')).map((el) => el.value);
+      const eventText = events.length ? events.join(', ') : 'the celebration';
+
+      document.getElementById('shimia-form').classList.add('hidden');
+      document.getElementById('shimia-confirmation').classList.remove('hidden');
+      document.getElementById('shimia-confirmation-text').innerHTML =
+        `JazakAllah Khair, <strong>${name}</strong>! Your SHIMIA confirmation for <strong>${guests}</strong> (${eventText}) has been recorded for <strong>Lamia &amp; Shiju</strong> at Kumarbhog, Louhojong, Munshiganj.`;
+    }
+
+    function resetShimiaForm() {
+      document.getElementById('shimia-confirmation').classList.add('hidden');
+      document.getElementById('shimia-form').classList.remove('hidden');
+    }
+
+    // 8. Captured by You Guest Photo Upload Preview
+    function handleGuestPhotoShare(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const guestName = document.getElementById('captured-guest-name').value.trim() || 'Guest';
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const grid = document.getElementById('captured-gallery-grid');
+        const statusMsg = document.getElementById('captured-status-msg');
+        grid.classList.remove('hidden');
+        statusMsg.classList.remove('hidden');
+        statusMsg.textContent = 'Photo uploaded! Shown below after approval for Lamia & Shiju.';
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl overflow-hidden border border-gold/40 bg-ivory';
+        card.innerHTML = `
+          <img src="${e.target.result}" alt="Shared by ${guestName}" class="w-full h-32 object-cover" />
+          <div class="p-2.5">
+            <p class="text-xs font-semibold text-ink truncate">${guestName}</p>
+            <p class="text-[10px] uppercase tracking-wider text-gold-dark mt-0.5">Approved Preview</p>
+          </div>
+        `;
+        grid.prepend(card);
+        event.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 9. Leave Your Wishes Wall with 500-Character Counter
+    function updateWishCharCount() {
+      const box = document.getElementById('wish-message-box');
+      const counter = document.getElementById('wish-char-count');
+      if (box && counter) {
+        counter.textContent = `${box.value.length}/500`;
+      }
+    }
+
+    function handleWishSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('wish-sender-name');
+      const wishBox = document.getElementById('wish-message-box');
+      const name = nameInput.value.trim();
+      const message = wishBox.value.trim();
+      if (!name || !message) return;
+
+      const emptyEl = document.getElementById('wishes-empty-state');
+      if (emptyEl) emptyEl.remove();
+
+      const container = document.getElementById('wishes-list-container');
+      const card = document.createElement('div');
+      card.className = 'editorial-card rounded-2xl p-5';
+      card.innerHTML = `
+        <p class="font-serif text-lg text-ink leading-relaxed">“${message}”</p>
+        <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold mt-2.5">— ${name}</p>
+      `;
+      container.prepend(card);
+
+      nameInput.value = '';
+      wishBox.value = '';
+      updateWishCharCount();
+    }
+
+    // 10. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 11. Subtle Falling Golden Petals Canvas
+    const petalsCanvas = document.getElementById('petals-canvas');
+    const petalsCtx = petalsCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetalsCanvas() {
+      petalsCanvas.width = window.innerWidth;
+      petalsCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetalsCanvas);
+    resizePetalsCanvas();
+
+    function initPetals() {
+      const count = window.innerWidth < 640 ? 12 : 22;
+      petals = [];
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * petalsCanvas.width,
+          y: Math.random() * petalsCanvas.height,
+          w: Math.random() * 6.5 + 3.5,
+          h: Math.random() * 3.5 + 2.2,
+          speedY: Math.random() * 0.6 + 0.22,
+          speedX: (Math.random() - 0.5) * 0.4,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.022,
+          alpha: Math.random() * 0.32 + 0.18,
+        });
+      }
+    }
+    initPetals();
+
+    function renderPetals() {
+      petalsCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      petals.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.012) * 0.22;
+        p.angle += p.spin;
+
+        if (p.y > petalsCanvas.height + 12) {
+          p.y = -12;
+          p.x = Math.random() * petalsCanvas.width;
+        }
+
+        petalsCtx.save();
+        petalsCtx.translate(p.x, p.y);
+        petalsCtx.rotate(p.angle);
+        petalsCtx.fillStyle = `rgba(216, 186, 138, ${p.alpha})`;
+        petalsCtx.beginPath();
+        petalsCtx.ellipse(0, 0, p.w, p.h, 0, 0, Math.PI * 2);
+        petalsCtx.fill();
+        petalsCtx.restore();
+      });
+      requestAnimationFrame(renderPetals);
+    }
+    renderPetals();
+
+    // 12. Gentle Synthesized Wedding Melody (Web Audio API)
+    let audioCtx = null;
+    let melodyTimer = null;
+    let isPlaying = false;
+
+    function playWarmNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.exponentialRampToValueAtTime(0.028, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.65);
+    }
+
+    function toggleAmbientMusic() {
+      const icon = document.getElementById('music-icon');
+      if (!isPlaying) {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63];
+          let step = 0;
+          playWarmNote(notes[0]);
+          melodyTimer = setInterval(() => {
+            step = (step + 1) % notes.length;
+            playWarmNote(notes[step]);
+          }, 950);
+          isPlaying = true;
+          icon.classList.remove('fa-play');
+          icon.classList.add('fa-pause');
+        } catch (err) {}
+      } else {
+        clearInterval(melodyTimer);
+        isPlaying = false;
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-play');
+      }
+    }
+  </script>
+</body>
+</html>
