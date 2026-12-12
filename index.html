@@ -1471,8 +1471,22 @@
     }
   </script>
 <script>
-const pics=["couple.jpg","bride.jpg","groom.jpg","propose.jpg"];
-document.querySelectorAll('img').forEach((im,i)=>{if(pics[i]) im.src=pics[i];});
+const pics = [
+  "couple.jpg",
+  "couple.jpg",
+  "bride.jpg",
+  "groom.jpg",
+  "propose.jpg",
+  "couple.jpg",
+  "couple.jpg",
+  "propose.jpg"
+];
+
+document.querySelectorAll('img').forEach((im, i) => {
+  if (pics[i]) {
+    im.src = pics[i];
+  }
+});
 </script>
 </body>
 </html>
